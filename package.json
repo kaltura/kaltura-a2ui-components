@@ -129,7 +129,7 @@
     "zod": "^3.25.76"
   },
   "overrides": {
-    "dompurify": "^3.4.17",
+    "dompurify": "^3.5.1",
     "markdown-it": "^14.3.3",
     "linkify-it": "^5.0.2",
     "minimatch": "^11.0.1"
