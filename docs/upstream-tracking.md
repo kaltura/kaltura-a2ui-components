@@ -1,6 +1,6 @@
 # Upstream tracking
 
-What we sent to `a2ui-project/a2ui`, why, and how to move each item once upstream acts. State checked on 2026-11-25 with `gh` and `npm view`. Re-check before you act: the state column ages fast.
+What we sent to `a2ui-project/a2ui`, why, and how to move each item once upstream acts. State checked on 2026-12-13 with `gh` and `npm view`. Re-check before you act: the state column ages fast.
 
 ## Our contributions
 
@@ -8,7 +8,7 @@ What we sent to `a2ui-project/a2ui`, why, and how to move each item once upstrea
 |---|---|---|---|
 | [#3197](https://github.com/a2ui-project/a2ui/pull/3197) | PR, fixes #3158 | `import "@a2ui/react"` threw `HTMLElement is not defined` in Node (SSR, build tools) | **Merged** 2026-11-20. In `@a2ui/react` 0.16.x |
 | [#3158](https://github.com/a2ui-project/a2ui/issues/3158) | Issue | Bug report behind #3197 | Closed 2026-11-20 |
-| [#4208](https://github.com/a2ui-project/a2ui/pull/4208) | PR, docs | Lists the Kaltura catalog in "Catalogs and component libraries" | Closed 2026-11-25 by triage ("submit to a2ui.org/ecosystem/renderers"). That page's steps are this same PR flow. We asked on the PR whether a separate form exists, or if it can be reopened |
+| [#4208](https://github.com/a2ui-project/a2ui/pull/4208) | PR, docs | Lists the Kaltura catalog in "Catalogs and component libraries" | Closed 2026-11-25 by triage ("submit to a2ui.org/ecosystem/renderers"). That page's steps are this same PR flow. We asked on the PR on 2026-11-26. No reply in 17 days. Other listing PRs were merged on 2026-12-11 |
 | [#4059](https://github.com/a2ui-project/a2ui/issues/4059) | Issue | `@a2ui/markdown-it@0.2.2` peered `web_core ^0.14.0` | Fixed by `@a2ui/markdown-it` 0.2.3 and 0.2.4 (npm, 2026-11-23). Asked to close |
 | [Discussion 4207](https://github.com/a2ui-project/a2ui/discussions/4207) | Show and tell | Announces the catalog and the live demo | Posted, no replies |
 
@@ -16,9 +16,9 @@ What we sent to `a2ui-project/a2ui`, why, and how to move each item once upstrea
 
 | Item | Why it matters to us | State |
 |---|---|---|
-| [#4073](https://github.com/a2ui-project/a2ui/pull/4073) | Bump of `@a2ui/markdown-it` to 0.2.3 | Open, conflicts with `main`. Redundant: 0.2.3 and 0.2.4 are published. We said so on the PR |
-| [#3812](https://github.com/a2ui-project/a2ui/issues/3812) | `web_core` reads `error.errors`, which Zod 4 removed. `web_core` 0.16.1 still does in `validation/payload-validator.js` and `catalog/types.js`. Blocks Zod 4 and its advisory fix | Open |
-| [#3825](https://github.com/a2ui-project/a2ui/pull/3825) | Fix for #3812 | Approved, clean (rebased by the author on 2026-11-18). Not merged |
+| [#4073](https://github.com/a2ui-project/a2ui/pull/4073) | Bump of `@a2ui/markdown-it` to 0.2.3 | Open. `Varun-S10` reduced it to the stale-peer publish guard (2026-11-26). Waits for a maintainer review. We do not depend on it |
+| [#3812](https://github.com/a2ui-project/a2ui/issues/3812) | `web_core` reads `error.errors`, which Zod 4 removed. `web_core` 0.18.0 still does in `validation/payload-validator.js` and `catalog/types.js`. Blocks Zod 4 and its advisory fix | Open |
+| [#3825](https://github.com/a2ui-project/a2ui/pull/3825) | Fix for #3812 | Approved, clean (rebased by the author on 2026-11-18). Not merged, no activity since |
 | [#4170](https://github.com/a2ui-project/a2ui/pull/4170) and [#4171](https://github.com/a2ui-project/a2ui/pull/4171) | `@child`, `@action` and `@functionCall` envelope keys. Plan gate G2 | Open. #4170 conflicts with `main`. No activity since 2026-11-11 |
 
 ## What each item blocks, and what we do when it lands
@@ -29,7 +29,7 @@ What we sent to `a2ui-project/a2ui`, why, and how to move each item once upstrea
 | #4170 and #4171 merged and released | Plan gate G2 and roadmap F1: move to `@child`, `@action`, `@functionCall` keys |
 | #4208 reopened and merged, or a listing accepted another way | Add the upstream link to the README. Mark H3 done in the plan |
 
-Done: #3197 (SSR fix, in 0.16) and the markdown-it peer (0.2.4, no override needed). Both are in the 0.16.1 adoption.
+Done: #3197 (SSR fix, in 0.16) and the markdown-it peer (no override needed). Both ship since 0.9.0. 0.10.0 moves to `@a2ui/react` 0.17.1, `web_core` 0.18.0 and `markdown-it` 0.2.6.
 
 ## How to fast-track
 

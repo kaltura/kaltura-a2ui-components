@@ -7,11 +7,12 @@ const EXCEPTIONS = [
   {
     // Zod below 4.6.6 builds one issue per bad array element before it checks the
     // array size. The fix exists only in Zod 4. @a2ui/react and @a2ui/web_core
-    // (0.14 and 0.15) need Zod ^3, and Zod 4 breaks their types and our tests.
+    // (up to 0.17 and 0.18) need Zod ^3. web_core 0.18.0 still reads `error.errors`,
+    // which Zod 4 removed (a2ui-project/a2ui#3812, fix #3825, approved, not merged).
     // The cost is memory in proportion to the size of the message the agent
     // already sent. Remove when @a2ui supports Zod 4 (ADR 0003).
     url: 'https://github.com/advisories/GHSA-mrhx-c7xc-m3w5',
-    expires: '2026-12-31',
+    expires: '2027-03-31',
   },
 ];
 
