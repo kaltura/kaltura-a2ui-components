@@ -212,7 +212,7 @@ jobs:
       # Pushes the tag only, never main and never forced.
       - name: Release commit and tag
         env:
-          TAG_KEY: ${{ secrets.RELEASE_TAG_KEY }}
+          GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.verify-inputs.outputs.tag }}
           SHA: ${{ needs.verify-inputs.outputs.sha }}
         run: |
@@ -229,16 +229,13 @@ jobs:
             -m "dist/ and the stamped catalog are only in this commit. It is on no branch."
           git tag "$TAG"
           commit="$(git rev-parse HEAD)"
-          key="${RUNNER_TEMP}/tag-key"
-          umask 077
-          printf '%s\n' "$TAG_KEY" > "$key"
-          printf '%s\n' 'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' > "${RUNNER_TEMP}/known_hosts"
-          export GIT_SSH_COMMAND="ssh -i ${key} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=${RUNNER_TEMP}/known_hosts"
-          trap 'rm -f "$key"' EXIT
-          origin="git@github.com:${GITHUB_REPOSITORY}.git"
-          remote="$(git ls-remote "$origin" "refs/tags/${TAG}" | cut -f1)"
+          auth="$(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)"
+          echo "::add-mask::${auth}"
+          origin="https://github.com/${GITHUB_REPOSITORY}.git"
+          git_auth=(-c "http.https://github.com/.extraheader=Authorization: Basic ${auth}")
+          remote="$(git "${git_auth[@]}" ls-remote "$origin" "refs/tags/${TAG}" | cut -f1)"
           if [ -z "$remote" ]; then
-            git push "$origin" "refs/tags/$TAG"
+            git "${git_auth[@]}" push "$origin" "refs/tags/$TAG"
           elif [ "$remote" = "$commit" ]; then
             echo "Tag ${TAG} already points to ${commit} (re-run). Not pushing."
           else
