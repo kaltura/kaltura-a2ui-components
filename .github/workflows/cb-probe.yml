@@ -1,0 +1,40 @@
+name: cb-probe
+
+# Temporary probe for the Kaltura CodeBuild runner. Not for main.
+on:
+  push:
+    branches: [cb-probe]
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: codebuild-ovp-runner-${{ github.run_id }}-${{ github.run_attempt }}
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Machine
+        run: |
+          echo "runner=$RUNNER_NAME os=$RUNNER_OS arch=$RUNNER_ARCH"
+          id -u; . /etc/os-release; echo "$PRETTY_NAME"; nproc; free -g | sed -n 2p; df -h . | tail -1
+          (sudo -n true && echo sudo=yes) || echo sudo=no
+          command -v node git docker python3 || true
+          echo "oidc_env=$([ -n "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] && echo set || echo missing)"
+      - name: Egress
+        run: |
+          for u in https://github.com https://api.github.com https://registry.npmjs.org https://cdn.jsdelivr.net https://cdn.playwright.dev https://playwright.download.prss.microsoft.com https://fulcio.sigstore.dev https://rekor.sigstore.dev https://tuf-repo-cdn.sigstore.dev https://pypi.org https://objects.githubusercontent.com; do
+            printf '%s ' "$u"; curl -s -o /dev/null -m 15 -w '%{http_code}\n' "$u" || echo fail
+          done
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx vitest run test/release
