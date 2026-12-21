@@ -16,7 +16,7 @@ concurrency:
 jobs:
   codeql:
     name: CodeQL
-    runs-on: ubuntu-24-x64-zb
+    runs-on: codebuild-ovp-runner-${{ github.run_id }}-${{ github.run_attempt }}
     timeout-minutes: 30
     permissions:
       contents: read
@@ -37,7 +37,7 @@ jobs:
   # Scans .github/workflows. A separate job keeps the "CodeQL" check name and its alert category.
   codeql-actions:
     name: CodeQL (actions)
-    runs-on: ubuntu-24-x64-zb
+    runs-on: codebuild-ovp-runner-${{ github.run_id }}-${{ github.run_attempt }}
     timeout-minutes: 30
     permissions:
       contents: read
@@ -57,7 +57,7 @@ jobs:
 
   workflow-lint:
     name: actionlint and zizmor
-    runs-on: ubuntu-24-x64-zb
+    runs-on: codebuild-ovp-runner-${{ github.run_id }}-${{ github.run_attempt }}
     timeout-minutes: 10
     permissions:
       contents: read
@@ -85,7 +85,7 @@ jobs:
 
   secrets-scan:
     name: gitleaks
-    runs-on: ubuntu-24-x64-zb
+    runs-on: codebuild-ovp-runner-${{ github.run_id }}-${{ github.run_attempt }}
     timeout-minutes: 10
     permissions:
       contents: read

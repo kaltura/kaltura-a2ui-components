@@ -16,7 +16,7 @@ concurrency:
 jobs:
   e2e:
     name: e2e (${{ matrix.project }})
-    runs-on: ubuntu-24-x64-zb
+    runs-on: codebuild-ovp-runner-${{ github.run_id }}-${{ github.run_attempt }}
     timeout-minutes: 30
     strategy:
       fail-fast: false

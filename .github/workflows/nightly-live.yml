@@ -19,7 +19,7 @@ concurrency:
 jobs:
   live:
     name: live smoke
-    runs-on: ubuntu-24-x64-zb
+    runs-on: codebuild-ovp-runner-${{ github.run_id }}-${{ github.run_attempt }}
     timeout-minutes: 10
     permissions:
       contents: read
