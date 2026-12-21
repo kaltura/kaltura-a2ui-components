@@ -19,7 +19,7 @@ concurrency:
 jobs:
   live:
     name: live smoke
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24-x64-zb
     timeout-minutes: 10
     permissions:
       contents: read

@@ -1,0 +1,5 @@
+self-hosted-runner:
+  # Org larger runners with static IPs (the enterprise IP allow list blocks hosted runners).
+  labels:
+    - ubuntu-24-x64-zb
+    - ubuntu-24-arm64-zb
