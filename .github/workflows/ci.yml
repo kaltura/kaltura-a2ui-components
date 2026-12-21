@@ -16,7 +16,7 @@ concurrency:
 jobs:
   lint-types:
     name: lint and types
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24-x64-zb
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -34,7 +34,7 @@ jobs:
 
   unit:
     name: unit tests (node ${{ matrix.node }})
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24-x64-zb
     timeout-minutes: 15
     # Node 24 (keep equal to .nvmrc) is the required check. Node 26 is a
     # preview of the next LTS: a red run is a signal, not a blocker.
@@ -63,7 +63,7 @@ jobs:
 
   bundle:
     name: bundle and package checks
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24-x64-zb
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -84,7 +84,7 @@ jobs:
 
   audit:
     name: npm audit
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24-x64-zb
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -102,7 +102,7 @@ jobs:
   dependency-review:
     name: dependency review
     if: ${{ github.event_name == 'pull_request' }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24-x64-zb
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

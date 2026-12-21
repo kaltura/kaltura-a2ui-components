@@ -29,7 +29,7 @@ concurrency:
 jobs:
   verify-inputs:
     name: inputs and main
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24-x64-zb
     timeout-minutes: 10
     permissions:
       contents: read
@@ -94,7 +94,7 @@ jobs:
   build:
     name: build and stamp
     needs: [verify-inputs, ci, e2e]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24-x64-zb
     timeout-minutes: 20
     permissions:
       contents: read
@@ -151,7 +151,7 @@ jobs:
     name: release commit, tag and GitHub Release
     needs: [verify-inputs, build]
     if: ${{ !inputs.dry_run }}
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24-x64-zb
     timeout-minutes: 15
     environment: release
     # The only job that can write. No repo code runs here: shell, git, jq, openssl and gh only.
@@ -276,7 +276,7 @@ jobs:
   verify-cdn:
     name: jsDelivr matches the build
     needs: [verify-inputs, release]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24-x64-zb
     timeout-minutes: 30
     permissions:
       contents: read
