@@ -134,7 +134,12 @@ describe('SEC-09: release.yml jobs', () => {
 
   it('SEC-09: the tag is pushed over HTTPS with the workflow token, with no deploy key or other secret', () => {
     const job = releaseJobs['release'] ?? '';
-    expect([job.includes('git "${git_auth[@]}" push "$origin" "refs/tags/$TAG"'), /ssh|RELEASE_TAG_KEY|secrets\./.test(job)]).toEqual([true, false]);
+    expect([
+      job.includes('GH_TOKEN: ${{ github.token }}'),
+      job.includes('origin="https://github.com/${GITHUB_REPOSITORY}.git"'),
+      job.includes('git "${git_auth[@]}" push "$origin" "refs/tags/$TAG"'),
+      /ssh|RELEASE_TAG_KEY|secrets\./.test(job),
+    ]).toEqual([true, true, true, false]);
   });
 
   it('SEC-09: there is no npm publish, no npm token and no registry', () => {
